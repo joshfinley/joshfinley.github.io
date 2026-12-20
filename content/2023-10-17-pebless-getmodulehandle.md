@@ -1,7 +1,7 @@
 +++
 title = 'PEB-less GetModuleHandle'
 date = 2023-10-17T11:09:58-05:00
-aliases = ["/posts/2023-10-17-pebless-getmodulehandle/", "/archive/pebless-getmodulehandle/"]
+aliases = ["/posts/pebless-getmodulehandle/", "/posts/2023-10-17-pebless-getmodulehandle/", "/archive/pebless-getmodulehandle/"]
 +++
 
 On x64 Windows, the PEB is a data structure accessible using the `gs` segment register. The structure contains a linked list of loaded modules and their associated information. It is therefore possible to manually traverse the data structure from user code to retrieve loaded module information. This is a classic and well-documented procedure:

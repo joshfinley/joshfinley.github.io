@@ -17,3 +17,9 @@ insert_anchor_links = "heading"
 # Client-side KaTeX/Mermaid by default; set to true to render at build time in CI.
 server_side_katex = false
 server_side_mermaid = false
+
+# Photo banner above the text column (see templates/includes/header-image.html).
+# Pages and sections can override these in their own [extra], or set header_image = "" to hide it.
+# Alt text for each photo lives in content/gallery.md.
+header_image = "photos/000005870005.jpg"
+header_image_position = "50% 54%"

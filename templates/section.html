@@ -1,0 +1,24 @@
+{% extends "default.html" %}
+
+{% block main %}
+{% set this = page | default(value = section) %}
+{% include "includes/header-image.html" %}
+<header>
+    <h1><a href="{{ get_url(path = section.path, trailing_slash = true) | safe }}">{{ section.title }}</a></h1>
+</header>
+
+{{ section.content | safe }}
+
+{% if not section.extra.hide_subpages %}
+<ol class="post-list">
+    {% for p in section.pages %}
+        {% if p.extra.in_menu is defined and not p.extra.in_menu %}{% continue %}{% endif %}
+        <li>
+            <a href="{{ get_url(path = p.path, trailing_slash = true) | safe }}">{{ p.title }}</a>
+            {% if p.date %}<time datetime="{{ p.date | date(format = '%Y-%m-%d') }}">{{ p.date | date(format = '%B %Y') }}</time>{% endif %}
+        </li>
+    {% endfor %}
+</ol>
+{% endif %}
+
+{% endblock main %}

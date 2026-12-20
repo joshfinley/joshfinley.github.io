@@ -1,0 +1,12 @@
+{% extends "default.html" %}
+
+{% block main %}
+{% set this = page | default(value = section) %}
+{% include "includes/header-image.html" %}
+<header>
+    <h1><a href="{{ get_url(path = page.path, trailing_slash = true) | safe }}">{{ page.title }}</a></h1>
+</header>
+
+{{ page.content | safe }}
+
+{% endblock main %}

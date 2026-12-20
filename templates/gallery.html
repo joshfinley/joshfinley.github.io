@@ -1,0 +1,28 @@
+{% extends "default.html" %}
+
+{% block main %}
+<header>
+    <h1><a href="{{ get_url(path = section.path, trailing_slash = true) | safe }}">{{ section.title }}</a></h1>
+</header>
+
+{{ section.content | safe }}
+
+<div class="gallery">
+    {% for photo in section.extra.photos %}
+        {%- set small = resize_image(path = photo.file, width = 800, op = "fit_width", quality = 85) -%}
+        {%- set large = resize_image(path = photo.file, width = 1600, op = "fit_width", quality = 85) -%}
+        <figure>
+            <a href="{{ get_url(path = photo.file) | safe }}">
+                <img src="{{ large.url | safe }}"
+                     srcset="{{ small.url | safe }} 800w, {{ large.url | safe }} 1600w"
+                     sizes="(min-width: 40rem) 40rem, 100vw"
+                     width="{{ large.width }}" height="{{ large.height }}"
+                     alt="{{ photo.alt | default(value = '') }}"
+                     loading="{% if loop.index > 2 %}lazy{% else %}eager{% endif %}" decoding="async">
+            </a>
+            {% if photo.caption %}<figcaption>{{ photo.caption }}</figcaption>{% endif %}
+        </figure>
+    {% endfor %}
+</div>
+
+{% endblock main %}

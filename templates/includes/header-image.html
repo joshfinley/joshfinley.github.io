@@ -1,0 +1,46 @@
+{#- Photo banner across the top of the text column.
+
+    The photo comes from the first of these that sets header_image:
+      1. the page's (or section's) own [extra]
+      2. its parent section's [extra]   (e.g. content/posts/_index.md, for every post)
+      3. zola.toml [extra]              (the site default)
+    header_image = "" at any level hides the banner there.
+
+    header_image_position (CSS object-position, default "50% 50%") and header_image_alt
+    are read from the same place as the photo, so a page that picks its own photo
+    never inherits another photo's crop or description. Without header_image_alt, the alt
+    text comes from the photo's entry in content/gallery/_index.md.
+
+    The banner links to the gallery. -#}
+{%- set source = config.extra -%}
+{%- if this.ancestors -%}
+    {%- set parent_section = get_section(path = this.ancestors | last, metadata_only = true) -%}
+    {%- if parent_section.extra.header_image is defined -%}
+        {%- set source = parent_section.extra -%}
+    {%- endif -%}
+{%- endif -%}
+{%- if this.extra.header_image is defined -%}
+    {%- set source = this.extra -%}
+{%- endif -%}
+{%- set img = source.header_image | default(value = "") -%}
+{%- if img -%}
+    {%- set pos = source.header_image_position | default(value = "50% 50%") -%}
+    {%- set alt = source.header_image_alt | default(value = "") -%}
+    {%- set gallery = get_section(path = "gallery/_index.md", metadata_only = true) -%}
+    {%- if not alt -%}
+        {%- for photo in gallery.extra.photos -%}
+            {%- if photo.file == img -%}{%- set_global alt = photo.alt | default(value = "") -%}{%- endif -%}
+        {%- endfor -%}
+    {%- endif -%}
+    {%- set small = resize_image(path = img, width = 800, op = "fit_width", quality = 82) -%}
+    {%- set large = resize_image(path = img, width = 1600, op = "fit_width", quality = 82) -%}
+<figure class="header-image">
+    <a href="{{ get_url(path = gallery.path, trailing_slash = true) | safe }}" title="{{ gallery.title }}">
+    <img src="{{ large.url | safe }}"
+         srcset="{{ small.url | safe }} 800w, {{ large.url | safe }} 1600w"
+         sizes="(min-width: 40rem) 40rem, 100vw"
+         alt="{{ alt }}" style="object-position: {{ pos }}" decoding="async">
+    <span class="visually-hidden">{% if alt %}. {% endif %}See all {{ gallery.title | lower }}</span>
+    </a>
+</figure>
+{%- endif -%}

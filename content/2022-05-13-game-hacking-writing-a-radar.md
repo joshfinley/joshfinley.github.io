@@ -1,7 +1,10 @@
 +++
 title = "Game Hacking - Writing a Radar in Go"
 date = 2022-05-13 00:05:28
-aliases = ["/posts/2022-05-13-game-hacking-writing-a-radar/", "/archive/game-hacking-writing-a-radar/"]
+aliases = ["/posts/game-hacking-writing-a-radar/", "/posts/2022-05-13-game-hacking-writing-a-radar/", "/archive/game-hacking-writing-a-radar/"]
+
+[extra]
+header_image = "photos/000014670012.jpg"
 +++
 
 ## Introduction
