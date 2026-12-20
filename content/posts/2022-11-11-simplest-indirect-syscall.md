@@ -1,7 +1,7 @@
 +++
 title = 'Simplest Indirect Syscall'
 date = 2022-11-11T16:40:16-05:00
-aliases = ["/posts/2022-11-11-simplest-indirect-syscall/"]
+aliases = ["/posts/2022-11-11-simplest-indirect-syscall/", "/archive/simplest-indirect-syscall/"]
 +++
 
 The below code demonstrates the the technique of indirect syscalls very simply[^1]. A pattern is used to find a syscall stub in `ntdll`. Following this, the return address is manually set using a trick to get `rip` and adding the size of the instructions leading up to and including the `jmp` to the stub. The rest of the syscall stub operates like normal.

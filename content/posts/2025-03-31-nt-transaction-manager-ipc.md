@@ -1,7 +1,7 @@
 +++
 title = "Covert IPC With the Windows Kernel Transaction Manager"
 date = 2025-03-31 00:05:28
-aliases = ["/posts/2025-03-31-nt-transaction-manager-ipc/"]
+aliases = ["/posts/2025-03-31-nt-transaction-manager-ipc/", "/archive/nt-transaction-manager-ipc/"]
 +++
 
 > This post documents a potential technique for stealthy inter-process communication on Windows. The idea is based on the apparent absence of `Etw` (and `EtwTi`) instrumentation of system calls involving the *Windows Kernel Transaction Manager*, and the ability for processes to receive handles to transaction objects without accessing instrumented system calls.

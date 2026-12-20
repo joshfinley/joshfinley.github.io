@@ -1,7 +1,7 @@
 +++
 title = 'Analyzing CVE-2020-11492 Docker Desktop Privilege Escalation'
 date = 2024-03-05 17:15:22
-aliases = ["/posts/2020-06-14-docker-named-pipe-privesc/"]
+aliases = ["/posts/2020-06-14-docker-named-pipe-privesc/", "/archive/docker-named-pipe-privesc/"]
 +++
 
 > CVE-2020-11492 was a critical privilege escalation vulnerability in Docker Desktop for Windows that allowed attackers to gain SYSTEM privileges through Windows named pipe impersonation. This post examines how the vulnerability worked by analyzing a proof-of-concept exploit, explaining the mechanics of named pipe impersonation attacks, and discussing the security implications for containerized environments. Though patched in May 2020, this vulnerability highlights important lessons about securing communication channels in privileged applications.

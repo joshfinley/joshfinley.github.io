@@ -4,10 +4,8 @@ Personal blog, built with [Zola](https://www.getzola.org) and the [wiki-like](ht
 
 ## Layout
 
-- `content/posts/`: current posts.
-- `content/archive/`: posts carried over from the old Hugo site. Each has an alias for its old `/posts/<file-name>/` URL.
+- `content/posts/`: posts. Posts from the old Hugo site keep aliases for their old `/posts/<file-name>/` and `/archive/<slug>/` URLs.
 - `sass/main.scss`: theme styles plus local overrides (code blocks, menu, dark-mode colours).
-- `templates/page.html`: adds the "archived post" note to pages under `archive/`.
 
 ## Local development
 

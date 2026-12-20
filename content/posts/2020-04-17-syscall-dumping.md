@@ -1,7 +1,7 @@
 +++
 title = "Dumping Syscall Numbers and Offsets"
 date = 2020-04-17 00:05:28
-aliases = ["/posts/2020-04-17-sycall-dumping/"]
+aliases = ["/posts/2020-04-17-sycall-dumping/", "/archive/syscall-dumping/"]
 [extra]
 version = "v2"
 +++

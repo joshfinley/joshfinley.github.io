@@ -1,7 +1,7 @@
 +++
 title = "Brief Post: Ghidra Workaround for Program Diffing on Unaligned Address Ranges"
 date = 2025-04-09 00:05:28
-aliases = ["/posts/2025-04-09-ghidra-program-diffing/"]
+aliases = ["/posts/2025-04-09-ghidra-program-diffing/", "/archive/ghidra-program-diffing/"]
 +++
 
 Brief post.

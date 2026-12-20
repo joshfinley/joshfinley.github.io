@@ -1,7 +1,7 @@
 +++
 title = 'Internals of Polymorphic Engines'
 date = 2024-09-06 00:05:28
-aliases = ["/posts/2020-12-02-internals-of-polymphorphic-engines/"]
+aliases = ["/posts/2020-12-02-internals-of-polymphorphic-engines/", "/archive/internals-of-polymphorphic-engines/"]
 [extra]
 version = "v2"
 +++
