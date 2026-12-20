@@ -1,0 +1,16 @@
+{% extends "default.html" %}
+
+{% block main %}
+<header>
+    <h1><a href="{{ get_url(path = page.path, trailing_slash = true) | safe }}">{{ page.title }}</a></h1>
+</header>
+
+{% if page.components | first == "archive" %}
+<blockquote>
+    <p><strong>Archived post</strong>{% if page.date %}, originally published {{ page.date | date(format = "%B %-d, %Y") }}{% endif %}. Kept as written on the previous version of this blog and not updated since. See the <a href="{{ get_url(path = '@/archive/_index.md') | safe }}">archive</a>.</p>
+</blockquote>
+{% endif %}
+
+{{ page.content | safe }}
+
+{% endblock main %}

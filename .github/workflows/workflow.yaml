@@ -1,59 +1,75 @@
-# Workflow for building and deploying a Hugo site to GitHub Pages
-name: Deploy
+name: Build and Deploy Website
+
 on:
   push:
     branches:
-      - master  
+      - main
   workflow_dispatch:
+
 permissions:
   contents: read
   pages: write
   id-token: write
+
 concurrency:
   group: "pages"
-  cancel-in-progress: false
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ubuntu-latest
-    env:
-      HUGO_VERSION: 0.118.2
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v7
         with:
-          submodules: recursive
-          fetch-depth: 0
-     
-      - name: Install Hugo
-        run: |
-          wget -O ${{ runner.temp }}/hugo.deb https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.deb \
-          && sudo dpkg -i ${{ runner.temp }}/hugo.deb
-      
-      - name: Install Dart Sass
-        run: sudo snap install dart-sass
-      
-      - name: Build the site with Hugo
+          submodules: 'recursive'
+      - name: Download Zola
+        run: curl -fLsS "https://github.com/getzola/zola/releases/download/v0.23.6/zola-v0.23.6-x86_64-unknown-linux-gnu.tar.gz" | tar xzf - -C /usr/local/bin
+      - name: Verify Zola binary
+        run: echo "d8f9573b7548bb46946455a6543ef9f180fa37505ecd3d5e7715a70742d9bbf9  /usr/local/bin/zola" | shasum -a 256 -b -c --strict
+      - name: Build website
+        run: zola build
+      - name: Look up theme name
+        run: echo "ZOLA_THEME=$(sed -n 's/^theme *= *"\(.*\)"/\1/p' zola.toml)" >> $GITHUB_ENV
+      - name: Find script directory
+        run: if [ -d scripts ]; then echo "SCRIPT_DIR=scripts"; else echo "SCRIPT_DIR=themes/$ZOLA_THEME/scripts"; fi >> $GITHUB_ENV
+      - name: Check for server side KaTeX
+        run: grep -c "server_side_katex\s*=\s*true" zola.toml | sed s/1/SERVER_SIDE_KATEX=true/ | sed s/0/SERVER_SIDE_KATEX=false/ >> $GITHUB_ENV
+      - name: Check for server side Mermaid
+        run: grep -c "server_side_mermaid\s*=\s*true" zola.toml | sed s/1/SERVER_SIDE_MERMAID=true/ | sed s/0/SERVER_SIDE_MERMAID=false/ >> $GITHUB_ENV
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        if: ${{ env.SERVER_SIDE_KATEX == 'true' || env.SERVER_SIDE_MERMAID == 'true' }}
+      - name: Install KaTeX
+        run: npm install --ignore-scripts --before="$(date -d '14 days ago' -Iseconds)" katex
+        if: ${{ env.SERVER_SIDE_KATEX == 'true' }}
+      - name: Render KaTeX
+        run: node $SCRIPT_DIR/katex.mjs
+        if: ${{ env.SERVER_SIDE_KATEX == 'true' }}
+      - name: Copy KaTeX CSS and fonts
+        run: cp node_modules/katex/dist/katex.min.css public; mkdir -p public/fonts; cp node_modules/katex/dist/fonts/* public/fonts/
+        if: ${{ env.SERVER_SIDE_KATEX == 'true' }}
+      - name: Install Mermaid
+        run: npm install --ignore-scripts --before="$(date -d '14 days ago' -Iseconds)" mermaid @mermaid-js/mermaid-cli puppeteer
+        if: ${{ env.SERVER_SIDE_MERMAID == 'true' }}
+      - name: Render Mermaid
+        run: node $SCRIPT_DIR/mermaid.mjs
         env:
-          HUGO_ENVIRONMENT: production
-          HUGO_ENV: production
-        run: |
-          hugo --gc --minify -b https://joshfinley.github.io/
-     
-      - name: Create .nojekyll
-        run: echo "" > ./public/.nojekyll
-      
-      - name: Upload artifact for deployment
-        uses: actions/upload-pages-artifact@v3
+          PUPPETEER_EXECUTABLE_PATH: /opt/google/chrome/chrome
+        if: ${{ env.SERVER_SIDE_MERMAID == 'true' }}
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v5
         with:
           path: ./public
-  
+          name: github-pages
+          retention-days: 1
   deploy:
-    runs-on: ubuntu-latest
     needs: build
+    runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

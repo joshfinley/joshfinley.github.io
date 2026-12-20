@@ -1,0 +1,19 @@
+title = "Josh Finley"
+base_url = "https://joshfinley.github.io"
+theme = "wiki-like"
+compile_sass = true
+build_search_index = false
+generate_feeds = false
+minify_html = true
+
+[markdown]
+bottom_footnotes = true
+highlighting.light_theme = "github-light"
+highlighting.dark_theme = "github-dark"
+smart_punctuation = true
+insert_anchor_links = "heading"
+
+[extra]
+# Client-side KaTeX/Mermaid by default; set to true to render at build time in CI.
+server_side_katex = false
+server_side_mermaid = false

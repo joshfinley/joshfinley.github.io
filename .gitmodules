@@ -1,0 +1,3 @@
+[submodule "themes/wiki-like"]
+	path = themes/wiki-like
+	url = https://github.com/aterenin/wiki-like

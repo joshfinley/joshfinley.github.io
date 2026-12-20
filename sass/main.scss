@@ -1,0 +1,94 @@
+// Site stylesheet: the wiki-like theme's styles, followed by local overrides.
+// This file replaces the theme's main.css output, so the theme submodule stays unmodified.
+@use "../themes/wiki-like/sass/main" as theme;
+
+// ---------------------------------------------------------------------------
+// Dark mode: neutral greys instead of the theme's warm (yellowish) palette.
+// ---------------------------------------------------------------------------
+@media (prefers-color-scheme: dark) {
+    :root {
+        --color-text: #d4d5d8;
+        --color-secondary: #9a9da4;
+        --color-light: #1d1e21;
+        --color-white: #16171a;
+        --color-border: #34363b;
+    }
+    .dark-invert {
+        filter: invert(90%) hue-rotate(180deg);
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Code: smaller monospace font, and scroll long lines instead of overflowing.
+// ---------------------------------------------------------------------------
+code, pre, kbd, samp {
+    font-family: ui-monospace, "Cascadia Code", "JetBrains Mono", "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace;
+}
+
+.content {
+    pre {
+        font-size: 0.8125rem;
+        line-height: 1.5;
+        white-space: pre;
+        overflow-x: auto;
+        max-width: 100%;
+        code {
+            font-size: inherit;
+        }
+    }
+    // Inline code inside prose.
+    :not(pre) > code {
+        font-size: 0.85em;
+        padding: 0.1em 0.3em;
+        border-radius: 0.2rem;
+        background-color: color-mix(in srgb, var(--color-secondary), transparent 85%);
+        overflow-wrap: anywhere;
+    }
+    // Long URLs and identifiers in text should wrap rather than push the layout wider.
+    p, li {
+        overflow-wrap: anywhere;
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Navigation menu: separate section headings from the page lists under them,
+// so long lists of post titles read as distinct entries.
+// ---------------------------------------------------------------------------
+.n\:menu .n\:pages {
+    // Section entries (Home, Archive, Posts...).
+    li:has(> details) > a {
+        font-weight: 600;
+    }
+    // Lists of pages under a section.
+    details > ol {
+        margin-top: 0.375rem;
+        margin-left: 0.125rem;
+        padding-left: 0.75rem;
+        border-left: 1px solid var(--color-border);
+        font-size: 0.875rem;
+        line-height: 1.35;
+        hyphens: none;
+    }
+    details > ol > li {
+        margin-top: 0;
+        margin-bottom: 0;
+        padding: 0.3rem 0;
+    }
+    details > ol > li + li {
+        border-top: 1px solid color-mix(in srgb, var(--color-border), transparent 50%);
+    }
+    details > ol > li.n\:current > a {
+        font-weight: 600;
+    }
+}
+
+// Page outline (headings list under the menu): match the tighter page list.
+.n\:menu .n\:headings {
+    font-size: 0.9375rem;
+    line-height: 1.35;
+    hyphens: none;
+    li {
+        margin-top: 0.375rem;
+        margin-bottom: 0.375rem;
+    }
+}
