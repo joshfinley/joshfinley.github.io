@@ -187,3 +187,29 @@ code, pre, kbd, samp {
         font-variant-numeric: tabular-nums;
     }
 }
+
+// Older posts: a quieter continuation of the list, clearly separated but not hidden.
+.content .post-list.older {
+    margin-top: 3rem;
+    li.section-label {
+        display: block;
+        padding: 0 0 0.3rem;
+        border-top: 1px solid var(--color-text);
+        font-size: 0.75rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--color-secondary);
+    }
+    li + li {
+        border-top: 1px solid color-mix(in srgb, var(--color-border), transparent 50%);
+    }
+    li:last-child {
+        border-bottom: none;
+    }
+    a {
+        color: var(--color-secondary);
+    }
+    time {
+        color: color-mix(in srgb, var(--color-secondary), transparent 25%);
+    }
+}

@@ -13,12 +13,29 @@
 <ol class="post-list">
     {% for p in section.pages %}
         {% if p.extra.in_menu is defined and not p.extra.in_menu %}{% continue %}{% endif %}
+        {% if not p.extra.older %}
+            <li>
+                <a href="{{ get_url(path = p.path, trailing_slash = true) | safe }}">{{ p.title }}</a>
+                {% if p.date %}<time datetime="{{ p.date | date(format = '%Y-%m-%d') }}">{{ p.date | date(format = '%B %Y') }}</time>{% endif %}
+            </li>
+        {% endif %}
+    {% endfor %}
+</ol>
+{% for p in section.pages %}
+    {% if p.extra.in_menu is defined and not p.extra.in_menu %}{% continue %}{% endif %}
+    {% if p.extra.older %}
+        {% if not older_opened %}
+        <ol class="post-list older">
+            <li class="section-label">Older posts</li>
+            {% set_global older_opened = true %}
+        {% endif %}
         <li>
             <a href="{{ get_url(path = p.path, trailing_slash = true) | safe }}">{{ p.title }}</a>
             {% if p.date %}<time datetime="{{ p.date | date(format = '%Y-%m-%d') }}">{{ p.date | date(format = '%B %Y') }}</time>{% endif %}
         </li>
-    {% endfor %}
-</ol>
+    {% endif %}
+{% endfor %}
+{% if older_opened %}</ol>{% endif %}
 {% endif %}
 
 {% endblock main %}

@@ -2,6 +2,9 @@
 title = "Review: Elastic 2024 Global Threat Report"
 date = 2025-03-25 00:05:28
 aliases = ["/posts/elastic-2024-threat-review/", "/posts/2025-03-25-elastic-2024-threat-review/", "/archive/elastic-2024-threat-review/"]
+
+[extra]
+older = true
 +++
 
 ## Introduction

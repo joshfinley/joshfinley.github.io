@@ -4,6 +4,7 @@ date = 2025-03-31 00:05:28
 aliases = ["/posts/nt-transaction-manager-ipc/", "/posts/2025-03-31-nt-transaction-manager-ipc/", "/archive/nt-transaction-manager-ipc/"]
 
 [extra]
+older = true
 header_image = "photos/000042550019.jpg"
 +++
 

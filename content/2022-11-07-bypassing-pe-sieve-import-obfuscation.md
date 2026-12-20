@@ -2,6 +2,9 @@
 title = 'Dynamic Import Obfuscation: Evading Memory Analysis'
 date = 2024-05-01 11:30:42
 aliases = ["/posts/bypassing-pe-sieve-import-obfuscation/", "/posts/2022-11-07-bypassing-pe-sieve-import-obfuscation/", "/archive/bypassing-pe-sieve-import-obfuscation/"]
+
+[extra]
+older = true
 +++
 
 > This article explores a technique for obfuscating dynamic imports in Windows assembly code to evade memory analysis tools. By encoding function pointers and API hashes at rest, we can make automated memory scanning tools less effective at identifying dynamically resolved APIs. While the technique has legitimate uses for software protection, understanding these methods is also valuable for those analyzing potentially suspicious code. The implementation demonstrates both assembly-level techniques and shows how similar results can be achieved in C++ with modern language features.

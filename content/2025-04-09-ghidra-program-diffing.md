@@ -4,6 +4,7 @@ date = 2025-04-09 00:05:28
 aliases = ["/posts/ghidra-program-diffing/", "/posts/2025-04-09-ghidra-program-diffing/", "/archive/ghidra-program-diffing/"]
 
 [extra]
+older = true
 header_image = "photos/000042560033.jpg"
 +++
 
