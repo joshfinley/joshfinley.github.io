@@ -6,7 +6,7 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <link rel="stylesheet" href="{{ get_url(path = 'main.css') | safe }}">
+        <link rel="stylesheet" href="{{ get_url(path = 'main.css', cachebust = true) | safe }}">
         {% if this.content is matching(pat = '<pre[^>]*><code(?: data-lang="?plain"?)?>(?:<span[^>]*>)*\\s*\\$\\$(?:\\\\\\$|[^\\$])*\\$\\$\\s*(?:</span>)*</code></pre>|<code>\\$(?:\\\\\\$|[^\\$])*\\$</code>') %}{% include "includes/katex.html" %}{% endif %}
         {% if this.content is containing(pat = 'data-lang="mermaid"') %}{% include "includes/mermaid.html" %}{% endif %}
         <title>{{ config.title }}{% if this.path != '/' %} | {{ this.title }}{% endif %}</title>

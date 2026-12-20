@@ -5,6 +5,7 @@ aliases = ["/posts/game-hacking-writing-a-radar/", "/posts/2022-05-13-game-hacki
 
 [extra]
 header_image = "photos/000014670012.jpg"
+header_image_position = "50% 30%"
 +++
 
 ## Introduction
