@@ -6,6 +6,7 @@ aliases = ["/posts/ghidra-program-diffing/", "/posts/2025-04-09-ghidra-program-d
 [extra]
 older = true
 header_image = "photos/000042560033.jpg"
+header_image_position = "100% 58%"
 +++
 
 Brief post.
